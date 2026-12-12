@@ -1,0 +1,11 @@
+name: record_linux
+description: Patched stub of record_linux compatible with record_platform_interface 1.6.0
+version: 0.7.3
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  record_platform_interface: '>=1.6.0 <2.0.0'

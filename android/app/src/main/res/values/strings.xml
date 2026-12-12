@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gemini_live_accessibility_label">Truchement · Gemini Live</string>
+    <string name="gemini_live_accessibility_description">Après un tap sur les lunettes, Truchement touche le bouton « Gemini Live » dans la bulle Gemini. Le service n’agit que sur Gemini, et seulement dans les secondes qui suivent un tap.</string>
+</resources>

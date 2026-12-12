@@ -1,0 +1,56 @@
+name: truchement_ai
+description: "Assistant vocal mains-libres Ray-Ban Meta + IA"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Appels HTTP (API OpenAI — mode standard)
+  http: ^1.2.0
+
+  # STT natif Android + VAD intégré (mode standard)
+  speech_to_text: ^7.0.0
+
+  # Synthèse vocale locale (mode standard)
+  flutter_tts: ^4.0.0
+
+  # Permissions runtime (micro)
+  permission_handler: ^11.0.0
+
+  # Chargement de la clé API depuis .env
+  flutter_dotenv: ^5.1.0
+
+  # Lecture audio : bips de feedback + réponse audio Realtime
+  audioplayers: ^6.0.0
+
+  # ── Ajouts pour le mode Temps Réel ──────────────────────────────────────
+  # WebSocket pour l'API Realtime OpenAI
+  web_socket_channel: ^3.0.0
+
+  # Capture audio PCM brut (mode Realtime)
+  record: ^5.0.0
+
+  # Persistance des paramètres utilisateur
+  shared_preferences: ^2.3.0
+
+dependency_overrides:
+  # record_linux 0.7.2 est incompatible avec record_platform_interface 1.6.0
+  # (startStream manquant, hasPermission signature incorrecte).
+  # On substitue un patch local qui corrige ces deux points sans changer l'API
+  # publique — Linux n'est pas une cible de build, seul Android est utilisé.
+  record_linux:
+    path: packages/record_linux
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
